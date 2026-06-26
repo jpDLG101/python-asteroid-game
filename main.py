@@ -11,7 +11,10 @@ def main():
     screen = pygame.display.set_mode((SCREEN_WIDTH,SCREEN_HEIGHT))
     x = SCREEN_WIDTH / 2
     y = SCREEN_HEIGHT / 2 
-    player = Player(x, y)
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
+    Player(x,y)
     
     while True:
         log_state()
@@ -24,12 +27,10 @@ def main():
                 return
         
         dt = clock.tick(60) /100
-        
         screen.fill("black")
-        
-        player.update(dt)
-        
-        player.draw(screen)
+        updatable.update(dt)
+        for sprite in drawable:
+            sprite.draw(screen)
         pygame.display.flip()
         
 if __name__ == "__main__":
